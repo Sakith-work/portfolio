@@ -1,0 +1,493 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:inherit}
+  :root{
+    --a:#7c5cfc;--a2:#00b4d8;--a3:#ff6b6b;
+    --ag:rgba(124,92,252,.18);
+    --grad:linear-gradient(135deg,#7c5cfc,#00b4d8);
+    --gradt:linear-gradient(135deg,#7c5cfc,#00b4d8,#ff6b6b);
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:0 4px}
+  .sg{font-family:'Space Grotesk',sans-serif}
+  .gtext{background:var(--gradt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+  /* NAV */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0 14px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:0}
+  .nav-logo{font-size:18px;font-weight:600;font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .nav-links{display:flex;gap:16px}
+  .nav-links a{font-size:12px;color:var(--color-text-secondary);cursor:pointer;transition:color .2s}
+  .nav-links a:hover{color:var(--a)}
+  .theme-btn{font-size:11px;padding:5px 12px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);cursor:pointer}
+
+  /* HERO */
+  .hero{padding:28px 0 22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:100px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);font-size:11px;color:var(--color-text-secondary);margin-bottom:10px}
+  .dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .hero-name{font-size:28px;font-weight:700;font-family:'Space Grotesk',sans-serif;line-height:1.15;margin-bottom:4px}
+  .hero-title{font-size:14px;color:var(--color-text-secondary);min-height:22px;margin-bottom:10px}
+  #ty{color:var(--a2)}
+  .cur{display:inline-block;width:2px;height:14px;background:var(--a2);animation:blink 1s infinite;vertical-align:middle;margin-left:1px}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.65;max-width:360px;margin-bottom:14px}
+  .hero-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .btn-g{padding:8px 18px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:var(--grad);color:#fff;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .btn-g:hover{opacity:.88}
+  .btn-out{padding:7px 16px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:transparent;border:0.5px solid var(--color-border-secondary);color:var(--color-text-primary);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .btn-out:hover{border-color:var(--a);color:var(--a);background:var(--ag)}
+  .hero-stats{display:flex;gap:20px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary)}
+  .stat-n{font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .stat-l{font-size:10px;color:var(--color-text-secondary)}
+  .hero-av{width:100px;height:100px;border-radius:50%;background:var(--grad);padding:3px;flex-shrink:0}
+  .hero-av-i{width:100%;height:100%;border-radius:50%;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+  /* SECTION */
+  .sec{padding:20px 0 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .sec:last-child{border-bottom:none}
+  .stag{display:inline-block;padding:3px 11px;border-radius:100px;background:var(--ag);border:0.5px solid var(--a);font-size:10px;font-weight:500;color:var(--a);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .stitle{font-size:17px;font-weight:600;font-family:'Space Grotesk',sans-serif;margin-bottom:12px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .fact-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+  .fc-n{font-size:16px;font-weight:600;font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .fc-l{font-size:10px;color:var(--color-text-secondary)}
+  .about-p{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:8px}
+  .tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tag{padding:4px 10px;border-radius:100px;background:var(--ag);border:0.5px solid var(--a);font-size:11px;color:var(--a)}
+
+  /* SKILLS */
+  .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .skill-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px}
+  .sk-cat{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+  .sk-cat i{font-size:15px;color:var(--a)}
+  .sbar{margin-bottom:7px}
+  .sbh{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px}
+  .sbh span:last-child{color:var(--a);font-weight:500}
+  .sbt{height:4px;background:var(--color-background-primary);border-radius:100px;overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+  .sbf{height:100%;border-radius:100px;background:var(--grad);width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+  .chips-wrap{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1}
+  .chip{padding:5px 10px;border-radius:100px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);font-size:11px;color:var(--color-text-secondary)}
+
+  /* EDUCATION */
+  .etl{position:relative;padding-left:16px}
+  .etl::before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:1.5px;background:var(--grad);border-radius:2px}
+  .ei{position:relative;margin-bottom:10px}
+  .ei::before{content:'';position:absolute;left:-12px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--a);border:2px solid var(--color-background-primary)}
+  .ec{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;transition:border-color .2s}
+  .ec:hover{border-color:var(--a)}
+  .ey{font-size:10px;color:var(--a);font-weight:500;margin-bottom:2px}
+  .edeg{font-size:13px;font-weight:500;margin-bottom:1px}
+  .ecol{font-size:11px;color:var(--color-text-secondary)}
+
+  /* EXPERIENCE */
+  .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .exc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;transition:border-color .2s}
+  .exc:hover{border-color:var(--a)}
+  .exh{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+  .ex-ico{width:34px;height:34px;border-radius:9px;background:var(--ag);border:0.5px solid var(--a);display:flex;align-items:center;justify-content:center;color:var(--a);flex-shrink:0}
+  .ex-ico i{font-size:16px}
+  .ex-r{font-size:12px;font-weight:500}
+  .ex-co{font-size:11px;color:var(--a)}
+  .ex-d{font-size:10px;color:var(--color-text-secondary);margin-bottom:6px}
+  .ex-ul{font-size:11px;color:var(--color-text-secondary);line-height:1.6}
+  .ex-ul li{padding-left:10px;position:relative;margin-bottom:2px}
+  .ex-ul li::before{content:'▸';position:absolute;left:0;color:var(--a);font-size:9px;top:2px}
+
+  /* PROJECTS */
+  .filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .fb{padding:5px 13px;border-radius:100px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);font-size:11px;color:var(--color-text-secondary);cursor:pointer;transition:all .2s}
+  .fb.act,.fb:hover{background:var(--a);border-color:var(--a);color:#fff}
+  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;transition:border-color .2s}
+  .pc:hover{border-color:var(--a)}
+  .pban{height:70px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;position:relative;overflow:hidden}
+  .pban::after{content:'';position:absolute;inset:0;background:var(--grad);opacity:.14}
+  .pbody{padding:10px}
+  .pt{font-size:12px;font-weight:500;margin-bottom:3px}
+  .pd{font-size:11px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:6px}
+  .pst{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px}
+  .stk{padding:2px 7px;border-radius:100px;font-size:10px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+  .pl{display:flex;gap:5px}
+  .pb-sm{padding:4px 10px;border-radius:var(--border-radius-md);font-size:10px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+  .pb-g{background:var(--grad);color:#fff;border:none}
+  .pb-o{background:transparent;border:0.5px solid var(--color-border-secondary);color:var(--color-text-primary)}
+  .pb-o:hover{border-color:var(--a);color:var(--a)}
+
+  /* CERTS */
+  .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;position:relative;overflow:hidden;transition:border-color .2s}
+  .cc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+  .cc:hover{border-color:var(--a)}
+  .cc-ico{font-size:20px;margin-bottom:5px}
+  .cc-t{font-size:12px;font-weight:500;margin-bottom:2px}
+  .cc-is{font-size:10px;color:var(--a)}
+  .cc-b{margin-top:7px;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:100px;background:rgba(74,222,128,.1);border:0.5px solid rgba(74,222,128,.3);font-size:10px;color:#4ade80;font-weight:500}
+
+  /* ACHIEVEMENTS */
+  .ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .achc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;text-align:center;transition:border-color .2s}
+  .achc:hover{border-color:var(--a)}
+  .ach-ico{width:38px;height:38px;border-radius:9px;background:var(--ag);display:flex;align-items:center;justify-content:center;margin:0 auto 7px;color:var(--a)}
+  .ach-ico i{font-size:18px}
+  .ach-t{font-size:12px;font-weight:500;margin-bottom:3px}
+  .ach-d{font-size:10px;color:var(--color-text-secondary);line-height:1.5}
+
+  /* STATS ROW */
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0}
+  .statc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+  .statc:hover{border-color:var(--a)}
+  .bnum{font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .statc p{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .citem{display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:9px 11px;transition:border-color .2s;text-decoration:none}
+  .citem:hover{border-color:var(--a)}
+  .cii{width:32px;height:32px;border-radius:8px;background:var(--ag);display:flex;align-items:center;justify-content:center;color:var(--a);flex-shrink:0}
+  .cii i{font-size:15px}
+  .cil{font-size:9px;color:var(--color-text-secondary)}.civ{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+  .cf{display:flex;flex-direction:column;gap:8px}
+  .fg{display:flex;flex-direction:column;gap:3px}
+  .fg label{font-size:10px;color:var(--color-text-secondary)}
+  .fr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fg input,.fg textarea{font-size:12px;padding:8px 10px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:inherit;resize:none}
+  .fg input:focus,.fg textarea:focus{outline:none;border-color:var(--a)}
+  .fsucc{display:none;padding:8px;border-radius:var(--border-radius-md);background:rgba(74,222,128,.1);border:0.5px solid rgba(74,222,128,.3);color:#4ade80;font-size:11px;text-align:center}
+
+  /* FOOTER */
+  .footer{padding:14px 0 6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:0.5px solid var(--color-border-tertiary)}
+  .footer-l{font-size:11px;color:var(--color-text-secondary)}
+  .socl{display:flex;gap:6px}
+  .sl{width:30px;height:30px;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;color:var(--color-text-secondary);cursor:pointer;transition:all .2s}
+  .sl:hover{border-color:var(--a);color:var(--a)}
+  .sl i{font-size:14px}
+
+  /* SCROLL PROGRESS */
+  #sp{position:sticky;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:9999;transition:width .1s;margin-bottom:0}
+
+  /* SECTION NAV */
+  .secnav{display:flex;gap:4px;overflow-x:auto;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:0;scrollbar-width:none}
+  .secnav::-webkit-scrollbar{display:none}
+  .sn{padding:5px 13px;border-radius:100px;font-size:11px;background:transparent;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;transition:all .2s}
+  .sn:hover,.sn.act{background:var(--ag);border-color:var(--a);color:var(--a)}
+
+  .hidden{display:none}
+</style>
+
+<h2 class="sr-only">Sai Krishna Thoka — Personal Portfolio: AI Developer, LLM Engineer, and Digital Marketer</h2>
+
+<div id="sp"></div>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo sg">SKT</div>
+    <div class="nav-links">
+      <a onclick="showSec('about')">About</a>
+      <a onclick="showSec('skills')">Skills</a>
+      <a onclick="showSec('experience')">Experience</a>
+      <a onclick="showSec('projects')">Projects</a>
+      <a onclick="showSec('contact')">Contact</a>
+    </div>
+  </nav>
+
+  <!-- SECTION NAV -->
+  <div class="secnav">
+    <button class="sn act" data-s="hero" onclick="showSec('hero',this)"><i class="ti ti-home" aria-hidden="true"></i> Home</button>
+    <button class="sn" data-s="about" onclick="showSec('about',this)"><i class="ti ti-user" aria-hidden="true"></i> About</button>
+    <button class="sn" data-s="stats" onclick="showSec('stats',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Stats</button>
+    <button class="sn" data-s="skills" onclick="showSec('skills',this)"><i class="ti ti-code" aria-hidden="true"></i> Skills</button>
+    <button class="sn" data-s="education" onclick="showSec('education',this)"><i class="ti ti-school" aria-hidden="true"></i> Education</button>
+    <button class="sn" data-s="experience" onclick="showSec('experience',this)"><i class="ti ti-briefcase" aria-hidden="true"></i> Experience</button>
+    <button class="sn" data-s="projects" onclick="showSec('projects',this)"><i class="ti ti-layout-grid" aria-hidden="true"></i> Projects</button>
+    <button class="sn" data-s="certs" onclick="showSec('certs',this)"><i class="ti ti-certificate" aria-hidden="true"></i> Certs</button>
+    <button class="sn" data-s="achievements" onclick="showSec('achievements',this)"><i class="ti ti-trophy" aria-hidden="true"></i> Achievements</button>
+    <button class="sn" data-s="contact" onclick="showSec('contact',this)"><i class="ti ti-mail" aria-hidden="true"></i> Contact</button>
+  </div>
+
+  <!-- HERO -->
+  <div id="s-hero" class="sec">
+    <div class="hero">
+      <div>
+        <div class="hero-badge"><span class="dot"></span> Open to Opportunities</div>
+        <div class="hero-name sg">Sai Krishna<br><span class="gtext">Thoka</span></div>
+        <div class="hero-title"><span id="ty"></span><span class="cur"></span></div>
+        <div class="hero-desc">BTech CSE-AI student at Narasaraopeta Engineering College — passionate about LLMs, GenAI automations &amp; Digital Marketing. Building intelligent solutions.</div>
+        <div class="hero-btns">
+          <button class="btn-g" onclick="showSec('contact',document.querySelector('[data-s=contact]'))"><i class="ti ti-send" aria-hidden="true"></i> Hire Me</button>
+          <button class="btn-out" onclick="alert('Link this to your resume PDF!')"><i class="ti ti-download" aria-hidden="true"></i> Download CV</button>
+          <button class="btn-out" onclick="showSec('contact',document.querySelector('[data-s=contact]'))"><i class="ti ti-mail" aria-hidden="true"></i> Contact</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-n" id="c1">0+</div><div class="stat-l">Years Exp</div></div>
+          <div><div class="stat-n" id="c2">0+</div><div class="stat-l">Projects</div></div>
+          <div><div class="stat-n" id="c3">0+</div><div class="stat-l">Certs</div></div>
+          <div><div class="stat-n" id="c4">0+</div><div class="stat-l">Roles</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-av"><div class="hero-av-i sg">SK</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="s-about" class="sec hidden">
+    <span class="stag">About Me</span>
+    <div class="stitle sg">Passionate AI Dev &amp; <span class="gtext">Digital Marketer</span></div>
+    <div class="about-grid">
+      <div class="fact-card"><div class="fc-n sg">2028</div><div class="fc-l">Graduation</div></div>
+      <div class="fact-card"><div class="fc-n sg">CSE-AI</div><div class="fc-l">Specialization</div></div>
+      <div class="fact-card"><div class="fc-n sg">3+</div><div class="fc-l">Yrs Marketing</div></div>
+      <div class="fact-card"><div class="fc-n sg">Andhra Pradesh</div><div class="fc-l">India</div></div>
+    </div>
+    <p class="about-p">I'm <strong>Sai Krishna Thoka</strong>, a BTech Computer Science (AI) student at Narasaraopeta Engineering College. I'm also a Student Ambassador at <strong>Student Tribe</strong> and a Project Intern at <strong>WeXL AI</strong>, Hyderabad.</p>
+    <p class="about-p">My journey started as a freelance Digital Marketing Analyst (3+ years). Today I combine business acumen with deep technical knowledge in <strong>LLMs, GANs, GenAI, and EDA</strong> to build AI-powered solutions.</p>
+    <div class="tags-row">
+      <span class="tag">🤖 LLM Engineering</span><span class="tag">📊 Data Analytics</span>
+      <span class="tag">🎯 Digital Marketing</span><span class="tag">🧠 GenAI</span>
+      <span class="tag">🚀 AI Automation</span><span class="tag">🔍 EDA</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div id="s-stats" class="sec hidden">
+    <span class="stag">Statistics</span>
+    <div class="stitle sg">At a <span class="gtext">Glance</span></div>
+    <div class="stats-row">
+      <div class="statc"><div class="bnum sg" id="sc1">0+</div><p>Yrs Digital Mktg</p></div>
+      <div class="statc"><div class="bnum sg" id="sc2">0+</div><p>Projects Done</p></div>
+      <div class="statc"><div class="bnum sg" id="sc3">0+</div><p>Certifications</p></div>
+      <div class="statc"><div class="bnum sg" id="sc4">0+</div><p>AI Research Hrs</p></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="s-skills" class="sec hidden">
+    <span class="stag">Technical Skills</span>
+    <div class="stitle sg">My <span class="gtext">Expertise</span></div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="sk-cat"><i class="ti ti-cpu" aria-hidden="true"></i> AI &amp; Machine Learning</div>
+        <div class="sbar"><div class="sbh"><span>Large Language Models</span><span>85%</span></div><div class="sbt"><div class="sbf" data-w="85"></div></div></div>
+        <div class="sbar"><div class="sbh"><span>Generative AI / GANs</span><span>80%</span></div><div class="sbt"><div class="sbf" data-w="80"></div></div></div>
+        <div class="sbar"><div class="sbh"><span>AI Automation</span><span>78%</span></div><div class="sbt"><div class="sbf" data-w="78"></div></div></div>
+        <div class="sbar"><div class="sbh"><span>EDA &amp; Data Analysis</span><span>75%</span></div><div class="sbt"><div class="sbf" data-w="75"></div></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-cat" style="color:var(--a2)"><i class="ti ti-trending-up" style="color:var(--a2)" aria-hidden="true"></i> Digital Marketing</div>
+        <div class="sbar"><div class="sbh"><span>SEO / SEM</span><span>88%</span></div><div class="sbt"><div class="sbf" data-w="88"></div></div></div>
+        <div class="sbar"><div class="sbh"><span>Social Media Mktg</span><span>90%</span></div><div class="sbt"><div class="sbf" data-w="90"></div></div></div>
+        <div class="sbar"><div class="sbh"><span>Analytics &amp; Reporting</span><span>82%</span></div><div class="sbt"><div class="sbf" data-w="82"></div></div></div>
+        <div class="sbar"><div class="sbh"><span>Content Strategy</span><span>85%</span></div><div class="sbt"><div class="sbf" data-w="85"></div></div></div>
+      </div>
+      <div class="chips-wrap">
+        <span class="chip">Python</span><span class="chip">Hugging Face</span><span class="chip">LangChain</span>
+        <span class="chip">Pandas</span><span class="chip">PyTorch</span><span class="chip">GA4</span>
+        <span class="chip">Meta Ads</span><span class="chip">Git/GitHub</span><span class="chip">Jupyter</span>
+        <span class="chip">Streamlit</span><span class="chip">FastAPI</span><span class="chip">VS Code</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div id="s-education" class="sec hidden">
+    <span class="stag">Education</span>
+    <div class="stitle sg">Academic <span class="gtext">Background</span></div>
+    <div class="etl">
+      <div class="ei"><div class="ec">
+        <div class="ey">August 2024 – March 2028 (Expected)</div>
+        <div class="edeg">BTech — Computer Science (Artificial Intelligence)</div>
+        <div class="ecol">Narasaraopeta Engineering College, Andhra Pradesh, India</div>
+      </div></div>
+      <div class="ei"><div class="ec">
+        <div class="ey">Core Specialization Track</div>
+        <div class="edeg">AI/ML Stream — LLMs, GANs, Automation &amp; Data Science</div>
+        <div class="ecol">Building a strong foundation in applied AI and intelligent systems</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div id="s-experience" class="sec hidden">
+    <span class="stag">Experience</span>
+    <div class="stitle sg">Work <span class="gtext">History</span></div>
+    <div class="ex-grid">
+      <div class="exc">
+        <div class="exh"><div class="ex-ico"><i class="ti ti-users" aria-hidden="true"></i></div><div><div class="ex-r">Student Ambassador</div><div class="ex-co">Student Tribe</div></div></div>
+        <div class="ex-d"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Dec 2025 – Present · 6 months</div>
+        <ul class="ex-ul"><li>Advocating for student welfare &amp; community growth</li><li>Bridging students with resources &amp; opportunities</li><li>Organizing community-led events</li></ul>
+      </div>
+      <div class="exc">
+        <div class="exh"><div class="ex-ico" style="background:rgba(0,180,216,.12);border-color:var(--a2);color:var(--a2)"><i class="ti ti-brain" aria-hidden="true"></i></div><div><div class="ex-r">Project Intern</div><div class="ex-co">WeXL AI · Hyderabad</div></div></div>
+        <div class="ex-d"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Dec 2025 – Present · 6 months</div>
+        <ul class="ex-ul"><li>Working on real-world AI/ML projects</li><li>Building LLM-powered pipelines</li><li>Contributing to GenAI product development</li></ul>
+      </div>
+      <div class="exc">
+        <div class="exh"><div class="ex-ico" style="background:rgba(255,107,107,.1);border-color:var(--a3);color:var(--a3)"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div><div class="ex-r">Digital Marketing Analyst</div><div class="ex-co">Freelance</div></div></div>
+        <div class="ex-d"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> June 2022 – Dec 2025 · 3 yrs 7 mo</div>
+        <ul class="ex-ul"><li>Data-driven strategies for global clients</li><li>Managed SEO, SEM &amp; social campaigns</li><li>Built GA4 analytics reports</li></ul>
+      </div>
+      <div class="exc">
+        <div class="exh"><div class="ex-ico" style="background:rgba(74,222,128,.1);border-color:#4ade80;color:#4ade80"><i class="ti ti-database" aria-hidden="true"></i></div><div><div class="ex-r">Data Entry Specialist</div><div class="ex-co">Freelancer.com</div></div></div>
+        <div class="ex-d"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Until October 2023</div>
+        <ul class="ex-ul"><li>Accurate data entry for multiple clients</li><li>Built strong Freelancer.com reputation</li><li>Developed precision &amp; time management</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="s-projects" class="sec hidden">
+    <span class="stag">Projects</span>
+    <div class="stitle sg">Featured <span class="gtext">Projects</span></div>
+    <div class="filt">
+      <button class="fb act" data-f="all" onclick="filterProj(this)">All</button>
+      <button class="fb" data-f="ai" onclick="filterProj(this)">AI / LLM</button>
+      <button class="fb" data-f="marketing" onclick="filterProj(this)">Marketing</button>
+      <button class="fb" data-f="data" onclick="filterProj(this)">Data</button>
+    </div>
+    <div class="p-grid" id="pgrid">
+      <div class="pc" data-cat="ai"><div class="pban" style="background:linear-gradient(135deg,#1a0533,#0d1f3c)">🤖</div><div class="pbody"><div class="pt">LLM-Powered Chatbot</div><div class="pd">Intelligent conversational agent built with open-source LLMs and custom fine-tuning.</div><div class="pst"><span class="stk">Python</span><span class="stk">LangChain</span><span class="stk">Streamlit</span></div><div class="pl"><button class="pb-sm pb-o"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</button><button class="pb-sm pb-g"><i class="ti ti-external-link" aria-hidden="true"></i> Demo</button></div></div></div>
+      <div class="pc" data-cat="data"><div class="pban" style="background:linear-gradient(135deg,#0d3322,#0d1f3c)">📊</div><div class="pbody"><div class="pt">GenAI Analytics Dashboard</div><div class="pd">Interactive EDA dashboard leveraging GenAI for automated insights.</div><div class="pst"><span class="stk">Pandas</span><span class="stk">Plotly</span><span class="stk">GenAI</span></div><div class="pl"><button class="pb-sm pb-o"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</button><button class="pb-sm pb-g"><i class="ti ti-external-link" aria-hidden="true"></i> Demo</button></div></div></div>
+      <div class="pc" data-cat="ai"><div class="pban" style="background:linear-gradient(135deg,#2d0a00,#1a1f00)">🎨</div><div class="pbody"><div class="pt">GAN Image Generator</div><div class="pd">GAN implementation for synthesizing realistic images with PyTorch.</div><div class="pst"><span class="stk">PyTorch</span><span class="stk">GANs</span><span class="stk">NumPy</span></div><div class="pl"><button class="pb-sm pb-o"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</button><button class="pb-sm pb-g"><i class="ti ti-external-link" aria-hidden="true"></i> Demo</button></div></div></div>
+      <div class="pc" data-cat="marketing"><div class="pban" style="background:linear-gradient(135deg,#001a2d,#1a002d)">📈</div><div class="pbody"><div class="pt">AI Marketing Automation</div><div class="pd">End-to-end pipeline for automated content, A/B testing &amp; campaigns.</div><div class="pst"><span class="stk">Python</span><span class="stk">OpenAI</span><span class="stk">GA4</span></div><div class="pl"><button class="pb-sm pb-o"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</button><button class="pb-sm pb-g"><i class="ti ti-external-link" aria-hidden="true"></i> Demo</button></div></div></div>
+      <div class="pc" data-cat="data"><div class="pban" style="background:linear-gradient(135deg,#002d1a,#00001a)">🔍</div><div class="pbody"><div class="pt">EDA Automation Tool</div><div class="pd">Automated EDA generating visual reports from raw CSV data in seconds.</div><div class="pst"><span class="stk">Pandas</span><span class="stk">Seaborn</span><span class="stk">Jupyter</span></div><div class="pl"><button class="pb-sm pb-o"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</button><button class="pb-sm pb-g"><i class="ti ti-external-link" aria-hidden="true"></i> Demo</button></div></div></div>
+      <div class="pc" data-cat="ai"><div class="pban" style="background:linear-gradient(135deg,#1a1a00,#1a002d)">⚡</div><div class="pbody"><div class="pt">AI Workflow Orchestrator</div><div class="pd">Multi-agent LLM workflow automation for complex task orchestration.</div><div class="pst"><span class="stk">LangChain</span><span class="stk">FastAPI</span><span class="stk">Docker</span></div><div class="pl"><button class="pb-sm pb-o"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</button><button class="pb-sm pb-g"><i class="ti ti-external-link" aria-hidden="true"></i> Demo</button></div></div></div>
+    </div>
+  </div>
+
+  <!-- CERTS -->
+  <div id="s-certs" class="sec hidden">
+    <span class="stag">Certifications</span>
+    <div class="stitle sg">Credentials &amp; <span class="gtext">Certifications</span></div>
+    <div class="cert-grid">
+      <div class="cc"><div class="cc-ico">🏅</div><div class="cc-t">Tata — GenAI Powered Data Analytics</div><div class="cc-is">Tata Group · Forage</div><div class="cc-b"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Verified</div></div>
+      <div class="cc"><div class="cc-ico">🏆</div><div class="cc-t">Tata — GenAI Powered Data Analytics</div><div class="cc-is">Tata Group · Forage</div><div class="cc-b"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Verified</div></div>
+      <div class="cc"><div class="cc-ico">📜</div><div class="cc-t">Digital Marketing Professional</div><div class="cc-is">Freelance · 3+ Years Active</div><div class="cc-b"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Industry Verified</div></div>
+      <div class="cc"><div class="cc-ico">🎓</div><div class="cc-t">Student Ambassador</div><div class="cc-is">Student Tribe · 2025–Present</div><div class="cc-b"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Active</div></div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div id="s-achievements" class="sec hidden">
+    <span class="stag">Achievements</span>
+    <div class="stitle sg">Activities &amp; <span class="gtext">Highlights</span></div>
+    <div class="ach-grid">
+      <div class="achc"><div class="ach-ico"><i class="ti ti-users" aria-hidden="true"></i></div><div class="ach-t">Student Ambassador</div><div class="ach-d">Representing Student Tribe, fostering community &amp; advocating for student welfare since Dec 2025.</div></div>
+      <div class="achc"><div class="ach-ico" style="background:rgba(0,180,216,.12);color:var(--a2)"><i class="ti ti-brain" aria-hidden="true"></i></div><div class="ach-t">AI Research Intern</div><div class="ach-d">Working on cutting-edge AI at WeXL AI, contributing to LLM-based products.</div></div>
+      <div class="achc"><div class="ach-ico" style="background:rgba(255,107,107,.1);color:var(--a3)"><i class="ti ti-trending-up" aria-hidden="true"></i></div><div class="ach-t">Freelance Excellence</div><div class="ach-d">3.5+ years of successful global digital marketing freelancing.</div></div>
+      <div class="achc"><div class="ach-ico" style="background:rgba(74,222,128,.1);color:#4ade80"><i class="ti ti-award" aria-hidden="true"></i></div><div class="ach-t">GenAI Certification ×2</div><div class="ach-d">Completed Tata GenAI simulation twice — demonstrating mastery and commitment.</div></div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="s-contact" class="sec hidden">
+    <span class="stag">Contact</span>
+    <div class="stitle sg">Let's <span class="gtext">Connect</span></div>
+    <div class="contact-grid" style="margin-bottom:14px">
+      <a href="mailto:businesses.saikrishnathoka2508@gmail.com" class="citem"><div class="cii"><i class="ti ti-mail" aria-hidden="true"></i></div><div><div class="cil">Email</div><div class="civ">...thoka2508@gmail.com</div></div></a>
+      <a href="https://www.linkedin.com/in/sai-krishnathoka-0a9409222" class="citem"><div class="cii" style="background:rgba(0,119,181,.15);color:#0077b5"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></div><div><div class="cil">LinkedIn</div><div class="civ">sai-krishnathoka</div></div></a>
+      <a href="https://github.com/saikrishnathoka" class="citem"><div class="cii"><i class="ti ti-brand-github" aria-hidden="true"></i></div><div><div class="cil">GitHub</div><div class="civ">github.com/saikrishnathoka</div></div></a>
+      <div class="citem"><div class="cii" style="background:rgba(255,107,107,.1);color:var(--a3)"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div><div class="cil">Location</div><div class="civ">Vinukonda, Andhra Pradesh</div></div></div>
+    </div>
+    <form class="cf" id="cf" onsubmit="hSub(event)">
+      <div class="fr2">
+        <div class="fg"><label>First name</label><input type="text" placeholder="John" required /></div>
+        <div class="fg"><label>Last name</label><input type="text" placeholder="Doe" required /></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="john@example.com" required /></div>
+      <div class="fg"><label>Subject</label><input type="text" placeholder="Project / Collaboration / Opportunity" required /></div>
+      <div class="fg"><label>Message</label><textarea rows="4" placeholder="Tell me about your project or idea..." required></textarea></div>
+      <button type="submit" class="btn-g" style="width:100%;justify-content:center"><i class="ti ti-send" aria-hidden="true"></i> Send Message</button>
+      <div class="fsucc" id="fsucc">Message sent! I'll get back to you soon.</div>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-l">© 2025 Sai Krishna Thoka · Crafted with passion</div>
+    <div class="socl">
+      <a href="mailto:businesses.saikrishnathoka2508@gmail.com" class="sl" aria-label="Email"><i class="ti ti-mail" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/sai-krishnathoka-0a9409222" class="sl" aria-label="LinkedIn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a>
+      <a href="https://github.com/saikrishnathoka" class="sl" aria-label="GitHub"><i class="ti ti-brand-github" aria-hidden="true"></i></a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const sections = ['hero','about','stats','skills','education','experience','projects','certs','achievements','contact'];
+
+  function showSec(id, btn) {
+    sections.forEach(s => {
+      const el = document.getElementById('s-'+s);
+      if (el) el.classList.toggle('hidden', s !== id);
+    });
+    document.querySelectorAll('.sn').forEach(b => b.classList.remove('act'));
+    if (btn) btn.classList.add('act');
+    else {
+      const nb = document.querySelector('[data-s='+id+']');
+      if (nb) nb.classList.add('act');
+    }
+    if (id === 'skills') animateBars();
+    if (id === 'stats') animateStats();
+  }
+
+  function animateBars() {
+    document.querySelectorAll('.sbf').forEach(b => {
+      setTimeout(() => b.style.width = b.dataset.w + '%', 80);
+    });
+  }
+
+  function animateStats() {
+    const pairs = [['sc1',3],['sc2',6],['sc3',2],['sc4',500]];
+    pairs.forEach(([id,target]) => countUp(document.getElementById(id), target));
+  }
+
+  function countUp(el, target, dur=1200) {
+    if (!el) return;
+    let v=0; const step = target/(dur/16);
+    const t = setInterval(() => {
+      v += step;
+      if (v >= target) { el.textContent = target+'+'; clearInterval(t); }
+      else el.textContent = Math.floor(v)+'+';
+    }, 16);
+  }
+
+  function filterProj(btn) {
+    document.querySelectorAll('.fb').forEach(b => b.classList.remove('act'));
+    btn.classList.add('act');
+    const f = btn.dataset.f;
+    document.querySelectorAll('.pc').forEach(c => {
+      c.style.display = (f==='all' || c.dataset.cat===f) ? '' : 'none';
+    });
+  }
+
+  function hSub(e) {
+    e.preventDefault();
+    const s = document.getElementById('fsucc');
+    s.style.display = 'block'; e.target.reset();
+    setTimeout(() => s.style.display = 'none', 4000);
+  }
+
+  // Typing animation
+  const words=['AI Developer','LLM Engineer','GenAI Enthusiast','Digital Marketer','Data Analyst'];
+  let wi=0,ci=0,del=false;
+  const tyEl=document.getElementById('ty');
+  function type(){
+    const w=words[wi];
+    tyEl.textContent=del?w.slice(0,--ci):w.slice(0,++ci);
+    if(!del&&ci===w.length){del=true;setTimeout(type,1700);return}
+    if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+    setTimeout(type,del?55:95);
+  }
+  type();
+
+  // Hero counters
+  const hp=[['c1',3],['c2',6],['c3',2],['c4',3]];
+  hp.forEach(([id,t])=>countUp(document.getElementById(id),t));
+</script>
